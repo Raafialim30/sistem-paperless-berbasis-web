@@ -1,0 +1,1103 @@
+/* =========================================================
+   SUPER ADMIN PROFILE
+   Modern / Professional Dashboard Style
+   ========================================================= */
+
+
+/* =========================================================
+   PAGE WRAPPER
+   ========================================================= */
+
+.super-profile-page-wrapper {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    box-sizing: border-box;
+    background: #f6f8fc;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.super-profile-content {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+
+    /* Jarak dari navbar/header */
+    padding: 34px 42px 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE TITLE
+   ========================================================= */
+
+.super-profile-title {
+    margin: 0 0 30px;
+}
+
+.super-profile-title h1 {
+    margin: 0 0 8px;
+
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+
+    color: #0f1f3d;
+}
+
+.super-profile-title p {
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+    color: #6b7c99;
+}
+
+
+/* =========================================================
+   PROFILE GRID
+   ========================================================= */
+
+.super-profile-grid {
+    display: grid;
+
+    grid-template-columns: 310px minmax(0, 1fr);
+
+    gap: 26px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   LEFT COLUMN
+   ========================================================= */
+
+.profile-left-column {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   RIGHT COLUMN
+   ========================================================= */
+
+.profile-right-column {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   COMMON CARD
+   ========================================================= */
+
+.profile-card,
+.employee-card,
+.password-card,
+.danger-card {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e9f2;
+
+    border-radius: 16px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 2px 6px rgba(15, 31, 61, 0.03),
+        0 10px 30px rgba(15, 31, 61, 0.04);
+}
+
+
+/* =========================================================
+   PROFILE CARD
+   ========================================================= */
+
+.profile-card {
+    padding: 30px 26px 26px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   PROFILE PHOTO
+   ========================================================= */
+
+.profile-photo-wrapper {
+    position: relative;
+
+    width: fit-content;
+
+    margin: 0 auto 18px;
+}
+
+.profile-photo {
+    width: 106px;
+    height: 106px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    border: 1px solid #cfdcf7;
+
+    background:
+        linear-gradient(
+            145deg,
+            #edf3ff 0%,
+            #e7efff 100%
+        );
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.profile-photo span {
+    font-size: 32px;
+
+    font-weight: 800;
+
+    color: #2864e8;
+
+    letter-spacing: -1px;
+}
+
+
+/* =========================================================
+   EDIT PHOTO BUTTON
+   ========================================================= */
+
+.edit-photo-button {
+    position: absolute;
+
+    right: -6px;
+    bottom: -6px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 3px solid #ffffff;
+
+    border-radius: 10px;
+
+    background: #2864e8;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(40, 100, 232, 0.25);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.edit-photo-button:hover {
+    background: #1e56d1;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   PROFILE NAME
+   ========================================================= */
+
+.profile-card h2 {
+    margin: 0 0 10px;
+
+    font-size: 22px;
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    color: #0f1f3d;
+}
+
+
+/* =========================================================
+   SUPER ADMIN BADGE
+   ========================================================= */
+
+.super-admin-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 13px;
+
+    border-radius: 999px;
+
+    background: #edf3ff;
+
+    color: #2864e8;
+
+    font-size: 11px;
+
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   LOGIN INFORMATION
+   ========================================================= */
+
+.profile-login-info {
+    margin-top: 24px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid #e8edf5;
+
+    text-align: left;
+}
+
+.profile-login-info > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+
+    margin-bottom: 18px;
+}
+
+.profile-login-info > div:last-child {
+    margin-bottom: 0;
+}
+
+.profile-login-info span {
+    font-size: 11px;
+
+    line-height: 1.3;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    color: #7c8ca7;
+}
+
+.profile-login-info strong {
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    font-weight: 600;
+
+    color: #29415f;
+}
+
+.account-active {
+    color: #16a05d !important;
+}
+
+
+/* =========================================================
+   EMPLOYEE CARD
+   ========================================================= */
+
+.employee-card {
+    padding: 24px 26px;
+}
+
+.employee-card h3 {
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin: 0 0 22px;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    color: #0f1f3d;
+}
+
+.employee-card h3 span {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #edf3ff;
+
+    color: #2864e8;
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   EMPLOYEE FIELD
+   ========================================================= */
+
+.employee-field {
+    margin-bottom: 17px;
+}
+
+.employee-field:last-child {
+    margin-bottom: 0;
+}
+
+.employee-field label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 10px;
+
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    letter-spacing: 0.4px;
+
+    color: #7b8ca7;
+}
+
+.employee-value {
+    width: 100%;
+
+    min-height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 10px 12px;
+
+    border: 1px solid #e0e7f1;
+
+    border-radius: 8px;
+
+    background: #f8faff;
+
+    box-sizing: border-box;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: #29415f;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   PASSWORD CARD
+   ========================================================= */
+
+.password-card {
+    padding: 32px 34px 34px;
+}
+
+
+/* =========================================================
+   PASSWORD HEADER
+   ========================================================= */
+
+.password-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    margin-bottom: 28px;
+}
+
+.password-icon {
+    flex: 0 0 46px;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #edf3ff;
+
+    color: #2864e8;
+
+    font-size: 23px;
+
+    font-weight: 600;
+}
+
+.password-header h2 {
+    margin: 1px 0 6px;
+
+    font-size: 23px;
+
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    color: #0f1f3d;
+}
+
+.password-header p {
+    max-width: 700px;
+
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #71839f;
+}
+
+
+/* =========================================================
+   PASSWORD FORM
+   ========================================================= */
+
+.password-card form {
+    width: 100%;
+}
+
+
+/* =========================================================
+   PASSWORD FIELD
+   ========================================================= */
+
+.password-field {
+    margin-bottom: 22px;
+}
+
+.password-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    font-weight: 700;
+
+    color: #172b4d;
+}
+
+.password-field input {
+    width: 100%;
+
+    height: 54px;
+
+    padding: 0 16px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d7e0ec;
+
+    border-radius: 10px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: #172b4d;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.password-field input::placeholder {
+    color: #a1aec1;
+}
+
+.password-field input:hover {
+    border-color: #bcc9da;
+}
+
+.password-field input:focus {
+    border-color: #2864e8;
+
+    box-shadow:
+        0 0 0 3px rgba(40, 100, 232, 0.10);
+}
+
+.password-field:first-child input {
+    background: #fffed0;
+
+    border-color: #e2dca2;
+}
+
+.password-field small {
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: #8392a8;
+}
+
+
+/* =========================================================
+   UPDATE PASSWORD BUTTON
+   ========================================================= */
+
+.update-password-button {
+    min-width: 205px;
+
+    height: 48px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 20px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #2864e8;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 16px rgba(40, 100, 232, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.update-password-button:hover {
+    background: #1e56d1;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(40, 100, 232, 0.25);
+}
+
+.update-password-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   DANGER ZONE
+   ========================================================= */
+
+.danger-card {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 25px 26px;
+
+    border-left: 4px solid #ef4444;
+}
+
+.danger-content {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.danger-icon {
+    flex: 0 0 38px;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #fff1f1;
+
+    color: #ef4444;
+
+    font-size: 20px;
+}
+
+.danger-content h2 {
+    margin: 1px 0 6px;
+
+    font-size: 17px;
+
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    color: #c62828;
+}
+
+.danger-content p {
+    max-width: 650px;
+
+    margin: 0;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: #75859c;
+}
+
+
+/* =========================================================
+   LOGOUT BUTTON
+   ========================================================= */
+
+.logout-button {
+    flex: 0 0 auto;
+
+    height: 46px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #ef4444;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    font-family: inherit;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.logout-button:hover {
+    background: #dc2626;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   TABLET / LAPTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .super-profile-content {
+        padding: 30px 30px 50px;
+    }
+
+    .super-profile-grid {
+        grid-template-columns: 290px minmax(0, 1fr);
+
+        gap: 22px;
+    }
+
+    .password-card {
+        padding: 28px;
+    }
+
+    .super-profile-title h1 {
+        font-size: 34px;
+    }
+}
+
+
+/* =========================================================
+   SMALL LAPTOP
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .super-profile-grid {
+        grid-template-columns: 260px minmax(0, 1fr);
+
+        gap: 18px;
+    }
+
+    .profile-card {
+        padding: 26px 20px;
+    }
+
+    .password-card {
+        padding: 25px;
+    }
+
+    .password-header h2 {
+        font-size: 21px;
+    }
+
+    .password-header p {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .super-profile-content {
+        padding: 26px 22px 45px;
+    }
+
+    .super-profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-left-column {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        align-items: start;
+    }
+
+    .profile-card,
+    .employee-card {
+        height: 100%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+    .super-profile-content {
+        padding: 22px 16px 40px;
+    }
+
+    .super-profile-title {
+        margin-bottom: 22px;
+    }
+
+    .super-profile-title h1 {
+        font-size: 29px;
+
+        letter-spacing: -0.5px;
+    }
+
+    .super-profile-title p {
+        font-size: 14px;
+    }
+
+    .profile-left-column {
+        display: flex;
+
+        flex-direction: column;
+    }
+
+    .password-card {
+        padding: 22px 18px;
+    }
+
+    .password-header {
+        gap: 11px;
+
+        margin-bottom: 23px;
+    }
+
+    .password-icon {
+        flex-basis: 40px;
+
+        width: 40px;
+        height: 40px;
+
+        font-size: 19px;
+    }
+
+    .password-header h2 {
+        font-size: 20px;
+    }
+
+    .password-header p {
+        font-size: 13px;
+    }
+
+    .password-field input {
+        height: 50px;
+
+        font-size: 14px;
+    }
+
+    .update-password-button {
+        width: 100%;
+    }
+
+    .danger-card {
+        align-items: stretch;
+
+        flex-direction: column;
+
+        padding: 20px;
+    }
+
+    .logout-button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    .super-profile-title h1 {
+        font-size: 26px;
+    }
+
+    .profile-photo {
+        width: 94px;
+        height: 94px;
+    }
+
+    .profile-photo span {
+        font-size: 28px;
+    }
+
+    .profile-card h2 {
+        font-size: 20px;
+    }
+
+    .employee-card,
+    .profile-card {
+        padding: 22px 18px;
+    }
+}
+
+/* =========================================================
+   FINAL POSITION FIX
+   Super Admin Profile
+   Tidak mengubah Sidebar / Navbar / Layout
+   ========================================================= */
+
+/*
+ * Parent layout memberikan ruang atas yang terlalu besar.
+ * Kita hanya menaikkan tampilan halaman profile secara visual.
+ */
+.super-profile-page-wrapper {
+    position: relative;
+    top: -120px;
+}
+
+
+/* =========================================================
+   CONTENT SPACING
+   ========================================================= */
+
+.super-profile-content {
+    padding-top: 18px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.super-profile-title {
+    margin-bottom: 24px;
+}
+
+.super-profile-title h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    margin-bottom: 6px;
+}
+
+.super-profile-title p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   MAIN GRID
+   ========================================================= */
+
+.super-profile-grid {
+    gap: 24px;
+}
+
+
+/* =========================================================
+   PROFILE CARD
+   ========================================================= */
+
+.profile-card {
+    padding: 28px 24px 24px;
+}
+
+
+/* =========================================================
+   PASSWORD CARD
+   ========================================================= */
+
+.password-card {
+    padding: 30px 32px 32px;
+}
+
+
+/* =========================================================
+   DANGER CARD
+   ========================================================= */
+
+.danger-card {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .super-profile-page-wrapper {
+        top: -100px;
+    }
+
+    .super-profile-content {
+        padding-top: 18px;
+    }
+}
+
+
+@media (max-width: 850px) {
+
+    .super-profile-page-wrapper {
+        top: -70px;
+    }
+
+    .super-profile-content {
+        padding-top: 18px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .super-profile-page-wrapper {
+        top: -45px;
+    }
+
+    .super-profile-content {
+        padding-top: 16px;
+    }
+
+    .super-profile-title {
+        margin-bottom: 20px;
+    }
+
+    .super-profile-title h1 {
+        font-size: 29px;
+    }
+
+    .super-profile-title p {
+        font-size: 14px;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .super-profile-page-wrapper {
+        top: -35px;
+    }
+
+    .super-profile-title h1 {
+        font-size: 26px;
+    }
+}

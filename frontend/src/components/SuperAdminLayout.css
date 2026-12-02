@@ -1,0 +1,137 @@
+/* =========================================================
+   SUPER ADMIN LAYOUT
+   Paperless Test - Professional Admin UI
+   ========================================================= */
+
+:root {
+  --sidebar-width: 220px;
+  --header-height: 72px;
+
+  --page-bg: #f6f8fc;
+  --surface: #ffffff;
+  --border: #e5eaf2;
+
+  --text-primary: #14213d;
+  --text-secondary: #66758f;
+  --text-muted: #8b98ad;
+
+  --primary: #2864eb;
+  --primary-dark: #1f56d4;
+}
+
+
+/* =========================================================
+   ROOT LAYOUT
+   ========================================================= */
+
+.superadmin-layout-container {
+  width: 100%;
+  min-height: 100vh;
+
+  display: flex;
+
+  background: var(--page-bg);
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   RIGHT CONTENT AREA
+   ========================================================= */
+
+.superadmin-layout-content {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 100vh;
+
+  margin-left: var(--sidebar-width);
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--page-bg);
+
+  transition: margin-left 0.2s ease;
+}
+
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+/*
+  Header menggunakan position: fixed.
+  Karena itu main harus memiliki padding-top
+  agar isi halaman tidak tertutup header.
+*/
+
+.superadmin-layout-main {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  min-height: 100vh;
+
+  padding: 104px 40px 40px;
+
+  background: var(--page-bg);
+
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .superadmin-layout-main {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .superadmin-layout-content {
+    margin-left: 210px;
+  }
+
+  .superadmin-layout-main {
+    padding: 100px 28px 32px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .superadmin-layout-content {
+    margin-left: 70px;
+  }
+
+  .superadmin-layout-main {
+    padding: 92px 18px 28px;
+  }
+}
+
+
+/* =========================================================
+   GLOBAL SAFETY
+   ========================================================= */
+
+.superadmin-layout-main *,
+.superadmin-layout-content * {
+  box-sizing: border-box;
+}

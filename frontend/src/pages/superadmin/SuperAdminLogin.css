@@ -1,0 +1,497 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   HALAMAN UTAMA
+========================================= */
+
+.super-admin-login {
+  min-height: 100vh;
+  width: 100%;
+
+  /* TIDAK ADA BORDER UNGU */
+  border: none;
+
+  background: #faf9ff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family:
+    "Inter",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  color: #111827;
+
+  padding: 40px 20px;
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.login-container {
+  width: 100%;
+  max-width: 440px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.login-brand {
+  text-align: center;
+
+  margin-bottom: 26px;
+}
+
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+
+  margin: 0 auto 12px;
+
+  border-radius: 10px;
+
+  background: #2864eb;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.login-brand h1 {
+  margin: 0;
+
+  font-size: 25px;
+  font-weight: 700;
+
+  line-height: 1.25;
+
+  color: #111111;
+}
+
+
+.login-brand p {
+  margin: 8px 0 0;
+
+  font-size: 12px;
+
+  color: #34406b;
+}
+
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.login-card {
+  width: 100%;
+  max-width: 375px;
+
+  background: #ffffff;
+
+  border: 1px solid #cbd0df;
+
+  border-radius: 4px;
+
+  padding: 28px 26px 23px;
+
+  box-shadow: none;
+}
+
+
+.login-card h2 {
+  margin: 0 0 25px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #111111;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  color: #17213d;
+}
+
+
+/* =========================================
+   INPUT WRAPPER
+========================================= */
+
+.input-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  height: 38px;
+}
+
+
+/* =========================================
+   ICON EMAIL / PASSWORD
+========================================= */
+
+.input-icon {
+  position: absolute;
+
+  left: 14px;
+  top: 50%;
+
+  width: 18px;
+  height: 18px;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #526078;
+
+  pointer-events: none;
+
+  z-index: 5;
+}
+
+
+.input-icon svg {
+  display: block;
+
+  width: 18px;
+  height: 18px;
+}
+
+
+/* =========================================
+   INPUT EMAIL + PASSWORD
+========================================= */
+
+.input-wrapper input {
+  width: 100%;
+  height: 38px;
+
+  display: block;
+
+  border: 1px solid #c7cede;
+
+  border-radius: 4px;
+
+  background: #ffffff;
+
+  /*
+    PENTING:
+
+    kiri  = 48px
+    kanan = 48px
+
+    Ini memberikan ruang khusus
+    untuk ikon kiri dan ikon mata.
+  */
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+
+  padding-left: 48px !important;
+  padding-right: 48px !important;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  line-height: 38px;
+
+  color: #1f2937;
+
+  outline: none;
+
+  position: relative;
+
+  z-index: 1;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Placeholder */
+
+.input-wrapper input::placeholder {
+  color: #65718a;
+
+  opacity: 1;
+}
+
+
+/* Fokus */
+
+.input-wrapper input:focus {
+  border-color: #2864eb;
+
+  box-shadow:
+    0 0 0 2px rgba(40, 100, 235, 0.1);
+}
+
+
+/* =========================================
+   PASSWORD TOGGLE
+========================================= */
+
+.password-toggle {
+  position: absolute;
+
+  right: 10px;
+  top: 50%;
+
+  width: 28px;
+  height: 28px;
+
+  transform: translateY(-50%);
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #66728a;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 6;
+}
+
+
+.password-toggle:hover {
+  color: #2864eb;
+}
+
+
+.password-toggle svg {
+  display: block;
+
+  width: 18px;
+  height: 18px;
+}
+
+
+/* =========================================
+   LOGIN OPTIONS
+========================================= */
+
+.login-options {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: -1px;
+
+  margin-bottom: 19px;
+}
+
+
+.remember-me {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  font-size: 10px;
+
+  color: #526078;
+
+  cursor: pointer;
+}
+
+
+.remember-me input {
+  width: 13px;
+  height: 13px;
+
+  margin: 0;
+
+  accent-color: #2864eb;
+
+  cursor: pointer;
+}
+
+
+.forgot-password {
+  border: none;
+
+  background: transparent;
+
+  padding: 0;
+
+  font-family: inherit;
+
+  font-size: 10px;
+
+  color: #2864eb;
+
+  cursor: pointer;
+}
+
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   TOMBOL MASUK
+========================================= */
+
+.login-button {
+  width: 100%;
+  height: 38px;
+
+  border: none;
+
+  border-radius: 4px;
+
+  background: #2864eb;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+
+
+.login-button:hover {
+  background: #1d55d1;
+}
+
+
+.login-button:active {
+  transform: translateY(1px);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.login-footer {
+  margin-top: 22px;
+
+  font-size: 10px;
+
+  color: #4b5571;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .super-admin-login {
+    padding: 30px 16px;
+  }
+
+
+  .login-container {
+    max-width: 100%;
+  }
+
+
+  .login-card {
+    max-width: 375px;
+
+    padding: 25px 20px;
+  }
+
+
+  .login-brand h1 {
+    font-size: 23px;
+  }
+
+}
+
+
+/* =========================================
+   LAYAR PENDEK
+========================================= */
+
+@media (max-height: 650px) {
+
+  .super-admin-login {
+    align-items: flex-start;
+
+    padding-top: 25px;
+
+    overflow-y: auto;
+  }
+
+
+  .login-brand {
+    margin-bottom: 18px;
+  }
+
+
+  .login-card {
+    padding-top: 22px;
+
+    padding-bottom: 18px;
+  }
+
+
+  .login-footer {
+    margin-top: 15px;
+  }
+
+}

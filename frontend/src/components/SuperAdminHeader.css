@@ -1,0 +1,473 @@
+/* =========================================================
+   SUPER ADMIN HEADER
+   Paperless Test - Professional Admin UI
+   ========================================================= */
+
+:root {
+  --header-height: 72px;
+
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --header-border: #e5eaf2;
+
+  --text-primary: #14213d;
+  --text-secondary: #66758f;
+  --text-muted: #8b98ad;
+
+  --primary: #2864eb;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.superadmin-header {
+  position: fixed;
+
+  top: 0;
+  right: 0;
+  left: 220px;
+
+  height: var(--header-height);
+
+  padding: 0 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--header-bg);
+
+  border-bottom: 1px solid var(--header-border);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  z-index: 1100;
+
+  font-family:
+    "Inter",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   LEFT
+   ========================================================= */
+
+.superadmin-header-left {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+}
+
+
+.superadmin-header-title {
+  color: var(--text-primary);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   RIGHT
+   ========================================================= */
+
+.superadmin-header-right {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  min-width: 0;
+}
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+.superadmin-header-search {
+  width: 215px;
+  height: 40px;
+
+  padding: 0 13px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  border: 1px solid #e1e7f0;
+  border-radius: 10px;
+
+  background: #f8faff;
+
+  color: #7d8ba3;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.superadmin-header-search:hover {
+  border-color: #d5ddea;
+}
+
+
+.superadmin-header-search:focus-within {
+  border-color: var(--primary);
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(40, 100, 235, 0.08);
+}
+
+
+.superadmin-header-search svg {
+  flex-shrink: 0;
+
+  width: 17px;
+  height: 17px;
+}
+
+
+.superadmin-header-search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: var(--text-primary);
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+
+.superadmin-header-search input::placeholder {
+  color: #9aa6ba;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+   ========================================================= */
+
+.superadmin-header-notification {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: #65748c;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.superadmin-header-notification:hover {
+  background: #f1f5fc;
+
+  color: var(--primary);
+}
+
+
+.superadmin-header-notification svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* =========================================================
+   NOTIFICATION DOT
+   ========================================================= */
+
+.notification-dot {
+  position: absolute;
+
+  top: 7px;
+  right: 7px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #e53935;
+
+  border: 2px solid #ffffff;
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.superadmin-header-divider {
+  width: 1px;
+  height: 30px;
+
+  margin: 0 2px;
+
+  background: #e5eaf2;
+}
+
+
+/* =========================================================
+   PROFILE BUTTON
+   ========================================================= */
+
+.superadmin-header-profile {
+  min-height: 42px;
+
+  padding: 3px 7px 3px 4px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease;
+}
+
+
+.superadmin-header-profile:hover {
+  background: #f5f7fb;
+}
+
+
+/* =========================================================
+   PROFILE AVATAR
+   ========================================================= */
+
+.superadmin-header-avatar {
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #edf3ff;
+
+  color: var(--primary);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   PROFILE USER
+   ========================================================= */
+
+.superadmin-header-user {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 3px;
+}
+
+
+.superadmin-header-user strong {
+  color: var(--text-primary);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+
+.superadmin-header-user span {
+  color: var(--text-muted);
+
+  font-size: 9px;
+  font-weight: 400;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CHEVRON
+   ========================================================= */
+
+.superadmin-header-chevron {
+  margin-left: 2px;
+
+  color: #8b98ad;
+
+  font-size: 11px;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   LOGOUT
+   ========================================================= */
+
+.superadmin-header-logout {
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: #65748c;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+.superadmin-header-logout:hover {
+  background: #fff0f0;
+
+  color: #dc3030;
+}
+
+
+.superadmin-header-logout svg {
+  width: 18px;
+  height: 18px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 1200px) {
+  .superadmin-header {
+    padding: 0 24px;
+  }
+
+  .superadmin-header-search {
+    width: 190px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .superadmin-header {
+    left: 210px;
+
+    padding: 0 20px;
+  }
+
+  .superadmin-header-search {
+    width: 160px;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .superadmin-header {
+    left: 70px;
+
+    height: 68px;
+
+    padding: 0 14px;
+  }
+
+  .superadmin-header-title {
+    font-size: 13px;
+  }
+
+  .superadmin-header-search {
+    display: none;
+  }
+
+  .superadmin-header-user {
+    display: none;
+  }
+
+  .superadmin-header-chevron {
+    display: none;
+  }
+
+  .superadmin-header-divider {
+    display: none;
+  }
+
+  .superadmin-header-avatar {
+    width: 34px;
+    height: 34px;
+  }
+}

@@ -1,0 +1,171 @@
+/* =========================================
+   ADMIN HEADER
+========================================= */
+
+.admin-header {
+  height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 30px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e5eaf1;
+}
+
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.admin-breadcrumb {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  font-size: 11px;
+
+  color: #8b98aa;
+}
+
+.admin-breadcrumb strong {
+  color: #172b4d;
+}
+
+.admin-breadcrumb-arrow {
+  font-size: 16px;
+
+  color: #b2bdca;
+}
+
+
+/* =========================================
+   RIGHT
+========================================= */
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+.admin-notification-button {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  background: transparent;
+
+  color: #64748b;
+
+  font-size: 19px;
+
+  cursor: pointer;
+}
+
+.admin-notification-dot {
+  position: absolute;
+
+  top: 7px;
+  right: 6px;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #ef4444;
+}
+
+
+/* =========================================
+   PROFILE
+========================================= */
+
+.admin-header-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding-left: 17px;
+
+  border-left: 1px solid #e8edf3;
+}
+
+.admin-header-avatar {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #edf3ff;
+
+  color: #2563eb;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.admin-header-user {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-header-user strong {
+  font-size: 11px;
+
+  color: #172b4d;
+}
+
+.admin-header-user span {
+  margin-top: 3px;
+
+  font-size: 9px;
+
+  color: #22a55a;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .admin-header {
+    padding: 0 18px;
+  }
+
+  .admin-header-user {
+    display: none;
+  }
+
+  .admin-header-profile {
+    padding-left: 0;
+
+    border-left: none;
+  }
+
+}

@@ -1,0 +1,73 @@
+/* =========================================
+   ADMIN LAYOUT
+========================================= */
+
+.admin-layout-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  background: #f6f8fc;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.admin-layout-content {
+  width: calc(100% - 240px);
+  height: 100vh;
+  margin-left: 240px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  overflow: hidden;
+}
+
+
+/* =========================================
+   MAIN
+   HANYA BAGIAN INI YANG SCROLL
+========================================= */
+
+.admin-layout-main {
+  flex: 1;
+  min-height: 0;
+
+  padding: 0;
+
+  background: #f6f8fc;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* Scrollbar tetap rapi */
+  scrollbar-width: thin;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+  .admin-layout-content {
+    width: calc(100% - 210px);
+    margin-left: 210px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .admin-layout-content {
+    width: calc(100% - 68px);
+    margin-left: 68px;
+  }
+
+}
