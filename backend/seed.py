@@ -1,5 +1,7 @@
 from datetime import datetime
-from models import db, Admin, ScoreCategory, SystemSetting, AuditLog, Participant, Test
+import json
+import os
+from models import db, Admin, ScoreCategory, SystemSetting, AuditLog, Participant, Test, Question, TestResult, ParticipantAnswer
 
 def seed_database():
     """
@@ -80,6 +82,75 @@ def seed_database():
         # Tidak diset password agar pelamar dummy bisa langsung masuk dengan NIK
         db.session.add(dummy_participant)
         print(f"[Database Seed] Akun pelamar dummy '{dummy_participant.name}' (NIK: {dummy_nik}) berhasil dibuat.")
+
+    # 5. Sinkronisasi Master Tes: Hanya TEST-BW (Tes Buta Warna) & TEST-PEN (36 soal gambar asli)
+    extra_tests = Test.query.filter(~Test.id.in_(['TEST-PEN', 'TEST-BW'])).all()
+    for et in extra_tests:
+        q_ids = [q.id for q in Question.query.filter_by(test_id=et.id).all()]
+        if q_ids:
+            ParticipantAnswer.query.filter(ParticipantAnswer.question_id.in_(q_ids)).delete(synchronize_session=False)
+        Question.query.filter_by(test_id=et.id).delete(synchronize_session=False)
+        TestResult.query.filter_by(test_id=et.id).delete(synchronize_session=False)
+        db.session.delete(et)
+
+    # Pastikan TEST-PEN tersedia dengan 36 soal gambar asli dari penalaran_manifest.json
+    pen_test = Test.query.get('TEST-PEN')
+    if not pen_test:
+        pen_test = Test(
+            id='TEST-PEN',
+            name='Tes Penalaran',
+            category_name='Penalaran',
+            question_count=36,
+            duration=45,
+            status='active',
+            random_question=False,
+            random_option=False,
+            passing_score=80,
+            description='Tes Penalaran Pola Gambar Asli (36 soal; nilai kelulusan 80 poin).'
+        )
+        db.session.add(pen_test)
+    else:
+        pen_test.name = 'Tes Penalaran'
+        pen_test.category_name = 'Penalaran'
+        pen_test.question_count = 36
+        pen_test.passing_score = 80
+        pen_test.random_question = False
+        pen_test.random_option = False
+
+    manifest_path = os.path.join(os.path.dirname(__file__), 'penalaran_manifest.json')
+    if os.path.exists(manifest_path):
+        existing_pen_qs = Question.query.filter_by(test_id='TEST-PEN').all()
+        needs_pen_seed = (
+            len(existing_pen_qs) != 36 or
+            any('/static/penalaran/' not in (q.image_url or '') for q in existing_pen_qs)
+        )
+        if needs_pen_seed:
+            old_q_ids = [q.id for q in existing_pen_qs]
+            if old_q_ids:
+                ParticipantAnswer.query.filter(ParticipantAnswer.question_id.in_(old_q_ids)).delete(synchronize_session=False)
+            Question.query.filter_by(test_id='TEST-PEN').delete(synchronize_session=False)
+            with open(manifest_path, 'r', encoding='utf-8') as mf:
+                items = json.load(mf)
+            for item in items:
+                num = item['soal_num']
+                poin_note = '5 poin' if num >= 33 else '2.5 poin'
+                db.session.add(Question(
+                    question_code=item['code'],
+                    test_id='TEST-PEN',
+                    category='Penalaran Pola',
+                    level='Sulit' if num >= 33 else 'Sedang',
+                    question=f"Soal No. {num} ({poin_note}): Perhatikan pola gambar pada kotak di atas. Manakah gambar yang paling tepat untuk melengkapi bagian yang kosong?",
+                    image_url=item['image_url'],
+                    option_a=item['option_a'],
+                    option_b=item['option_b'],
+                    option_c=item['option_c'],
+                    option_d=item['option_d'],
+                    option_e='',
+                    correct_answer=item['correct_answer'],
+                    explanation=f"Kunci jawaban soal nomor {num} adalah pilihan {item['correct_answer']}.",
+                    status='Aktif'
+                ))
+            print("[Database Seed] 36 soal gambar asli TEST-PEN berhasil disinkronkan.")
 
     db.session.commit()
 

@@ -90,7 +90,7 @@ function ParticipantTestCenter() {
         </div>
 
         <div className="filter-chips">
-          {["Semua", "Penalaran", "Psikotes", "Kesehatan"].map((cat) => (
+          {["Semua", "Penalaran", "Kesehatan"].map((cat) => (
             <button
               key={cat}
               type="button"

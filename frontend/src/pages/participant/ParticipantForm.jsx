@@ -204,9 +204,8 @@ function ParticipantForm() {
                   ))
                 ) : (
                   <>
-                    <option value="TEST-PEN">Tes Penalaran (Penalaran - 30 Soal, 45 Menit)</option>
-                    <option value="TEST-PSI">Tes Psikotes (Psikotes Big Five - 50 Soal, 30 Menit)</option>
-                    <option value="TEST-BW">Tes Buta Warna (Kesehatan Ishihara - 14 Soal, 15 Menit)</option>
+                    <option value="TEST-PEN">Tes Penalaran (Penalaran Pola - 36 Soal, 45 Menit)</option>
+                    <option value="TEST-BW">Tes Buta Warna (Kesehatan Ishihara - 20 Soal, 15 Menit)</option>
                   </>
                 )}
               </select>

@@ -45,6 +45,7 @@ def create_app(config_class=Config):
     basedir = os.path.abspath(os.path.dirname(__file__))
     static_folder = os.path.join(basedir, 'static')
     os.makedirs(os.path.join(static_folder, 'ishihara'), exist_ok=True)
+    os.makedirs(os.path.join(static_folder, 'penalaran'), exist_ok=True)
 
     app = Flask(__name__, static_folder=static_folder, static_url_path='/static')
     app.config.from_object(config_class)
@@ -78,6 +79,12 @@ def create_app(config_class=Config):
         """Buka akses publik langsung ke folder static/ishihara"""
         ishihara_dir = os.path.join(app.static_folder, 'ishihara')
         return send_from_directory(ishihara_dir, filename)
+
+    @app.route('/static/penalaran/<path:filename>', methods=['GET'])
+    def serve_penalaran(filename):
+        """Buka akses publik langsung ke folder static/penalaran"""
+        penalaran_dir = os.path.join(app.static_folder, 'penalaran')
+        return send_from_directory(penalaran_dir, filename)
 
     @app.route('/api/health', methods=['GET'])
     def health_check():

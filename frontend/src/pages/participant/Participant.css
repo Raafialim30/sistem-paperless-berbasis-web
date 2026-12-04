@@ -332,6 +332,24 @@
   transform: scale(1.03);
 }
 
+.question-image-rect {
+  max-width: 420px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  padding: 8px;
+}
+
+.option-image {
+  max-height: 76px;
+  width: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 4px;
+}
+
 .options-list {
   display: flex;
   flex-direction: column;

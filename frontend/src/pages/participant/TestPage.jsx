@@ -38,7 +38,7 @@ function TestPage() {
     }
 
     setParticipant(parsed);
-    const targetTestId = parsed.testId || sessionStorage.getItem('selectedTestId');
+    const targetTestId = sessionStorage.getItem('selectedTestId') || parsed.testId || parsed.test_id;
 
     const loadQuestions = async () => {
       try {
@@ -82,7 +82,7 @@ function TestPage() {
 
       const response = await resultApi.submitTest({
         participantId: participant.id,
-        testId: testData?.id || participant?.testId || 'TEST-PEN',
+        testId: testData?.id || sessionStorage.getItem('selectedTestId') || participant?.testId || 'TEST-PEN',
         answers: answers,
         durationSpent: durationSpent,
       });
@@ -203,25 +203,32 @@ function TestPage() {
 
               <div className="question-text">{currentQ.question}</div>
 
-              {/* TAMPILAN GAMBAR SOAL (JIKA ADA, CONTOH PELAT ISHIHARA) */}
+              {/* TAMPILAN GAMBAR SOAL (JIKA ADA: ISHIHARA / PENALARAN) */}
               {(currentQ.imageUrl || currentQ.image_url) && (() => {
                 const rawUrl = currentQ.imageUrl || currentQ.image_url;
                 const apiBase = (process.env.REACT_APP_API_BASE_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
                 let resolvedUrl = rawUrl;
-                if (rawUrl.includes('/static/ishihara/')) {
+                const isIshihara = rawUrl.includes('/static/ishihara/');
+                if (isIshihara) {
                   const fname = rawUrl.split('/static/ishihara/')[1];
                   resolvedUrl = process.env.REACT_APP_API_BASE_URL ? `${apiBase}/static/ishihara/${fname}` : rawUrl;
+                } else if (rawUrl.includes('/static/penalaran/')) {
+                  const fname = rawUrl.split('/static/penalaran/')[1];
+                  resolvedUrl = process.env.REACT_APP_API_BASE_URL ? `${apiBase}/static/penalaran/${fname}` : rawUrl;
                 }
                 return (
                   <div className="question-image-box">
                     <img
                       src={resolvedUrl}
                       alt={`Gambar Soal Nomor ${currentIndex + 1}`}
-                      className="question-image"
+                      className={isIshihara ? 'question-image' : 'question-image question-image-rect'}
                       onError={(e) => {
                         if (rawUrl && rawUrl.includes('/static/ishihara/')) {
                           const fname = rawUrl.split('/static/ishihara/')[1];
                           e.target.src = `/static/ishihara/${fname}`;
+                        } else if (rawUrl && rawUrl.includes('/static/penalaran/')) {
+                          const fname = rawUrl.split('/static/penalaran/')[1];
+                          e.target.src = `/static/penalaran/${fname}`;
                         }
                       }}
                     />
@@ -243,6 +250,14 @@ function TestPage() {
                     ].filter((o) => o.text)
                 ).map((opt) => {
                   const isSelected = answers[currentQ.db_id] === opt.key;
+                  const optText = String(opt.text || '');
+                  const isOptImage = optText.includes('/static/') || /\.(png|jpe?g|webp)$/i.test(optText);
+                  let resolvedOptUrl = optText;
+                  if (isOptImage && optText.includes('/static/penalaran/')) {
+                    const apiBase = (process.env.REACT_APP_API_BASE_URL || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
+                    const fname = optText.split('/static/penalaran/')[1];
+                    resolvedOptUrl = process.env.REACT_APP_API_BASE_URL ? `${apiBase}/static/penalaran/${fname}` : optText;
+                  }
                   return (
                     <div
                       key={opt.key}
@@ -250,7 +265,23 @@ function TestPage() {
                       onClick={() => handleSelectOption(currentQ.db_id, opt.key)}
                     >
                       <div className="option-key">{opt.key}</div>
-                      <div className="option-content">{opt.text}</div>
+                      <div className="option-content">
+                        {isOptImage ? (
+                          <img
+                            src={resolvedOptUrl}
+                            alt={`Pilihan ${opt.key}`}
+                            className="option-image"
+                            onError={(e) => {
+                              if (optText.includes('/static/penalaran/')) {
+                                const fname = optText.split('/static/penalaran/')[1];
+                                e.target.src = `/static/penalaran/${fname}`;
+                              }
+                            }}
+                          />
+                        ) : (
+                          opt.text
+                        )}
+                      </div>
                     </div>
                   );
                 })}

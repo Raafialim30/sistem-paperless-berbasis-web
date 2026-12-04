@@ -278,6 +278,7 @@ def submit_test():
             total_questions = len(submitted_answers) or 1
 
         correct_count = 0
+        weighted_score = 0.0
 
         for q_id_str, selected_choice in submitted_answers.items():
             try:
@@ -293,6 +294,13 @@ def submit_test():
             is_correct = (q.correct_answer.strip().upper() == choice_clean)
             if is_correct:
                 correct_count += 1
+                # Bobot khusus lembar asli Tes Penalaran: soal 1-32 @ 2.5 poin, soal 33-36 @ 5 poin (total 100)
+                if test_id and test_id.upper() == 'TEST-PEN' and total_questions == 36:
+                    try:
+                        q_num = int(str(q.question_code or '').split('-')[-1])
+                    except ValueError:
+                        q_num = 1
+                    weighted_score += 5.0 if q_num >= 33 else 2.5
 
             pa = ParticipantAnswer(
                 participant_id=participant.id,
@@ -303,8 +311,11 @@ def submit_test():
             )
             db.session.add(pa)
 
-        # Hitung skor persentase: (jumlah_benar / total_soal) * 100
-        score = round((correct_count / total_questions) * 100) if total_questions > 0 else 0
+        # Hitung skor persentase atau skor berbobot lembar asli TEST-PEN
+        if test_id and test_id.upper() == 'TEST-PEN' and total_questions == 36:
+            score = round(weighted_score)
+        else:
+            score = round((correct_count / total_questions) * 100) if total_questions > 0 else 0
         wrong_count = max(0, total_questions - correct_count)
 
         # Tentukan status Lulus / Tidak Lulus berdasarkan passing_score

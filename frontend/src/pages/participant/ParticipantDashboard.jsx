@@ -115,9 +115,9 @@ function ParticipantDashboard() {
             <span className="metric-title">MODUL TES TERSEDIA</span>
             <span className="metric-icon indigo">📝</span>
           </div>
-          <div className="metric-value">{tests.length || 3} Modul</div>
+          <div className="metric-value">{tests.length || 2} Modul</div>
           <div className="metric-footer">
-            Penalaran, Psikotes, & Buta Warna
+            Penalaran &amp; Buta Warna
           </div>
         </div>
 

@@ -1,0 +1,542 @@
+[
+  {
+    "soal_num": 1,
+    "code": "PEN-001",
+    "red_cell": [
+      2,
+      1
+    ],
+    "red_pixels": 66,
+    "image_url": "/static/penalaran/soal_1.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_1_a.png",
+    "option_b": "/static/penalaran/opt_1_b.png",
+    "option_c": "/static/penalaran/opt_1_c.png",
+    "option_d": "/static/penalaran/opt_1_d.png"
+  },
+  {
+    "soal_num": 2,
+    "code": "PEN-002",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 90,
+    "image_url": "/static/penalaran/soal_2.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_2_a.png",
+    "option_b": "/static/penalaran/opt_2_b.png",
+    "option_c": "/static/penalaran/opt_2_c.png",
+    "option_d": "/static/penalaran/opt_2_d.png"
+  },
+  {
+    "soal_num": 3,
+    "code": "PEN-003",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 104,
+    "image_url": "/static/penalaran/soal_3.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_3_a.png",
+    "option_b": "/static/penalaran/opt_3_b.png",
+    "option_c": "/static/penalaran/opt_3_c.png",
+    "option_d": "/static/penalaran/opt_3_d.png"
+  },
+  {
+    "soal_num": 4,
+    "code": "PEN-004",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 86,
+    "image_url": "/static/penalaran/soal_4.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_4_a.png",
+    "option_b": "/static/penalaran/opt_4_b.png",
+    "option_c": "/static/penalaran/opt_4_c.png",
+    "option_d": "/static/penalaran/opt_4_d.png"
+  },
+  {
+    "soal_num": 5,
+    "code": "PEN-005",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 97,
+    "image_url": "/static/penalaran/soal_5.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_5_a.png",
+    "option_b": "/static/penalaran/opt_5_b.png",
+    "option_c": "/static/penalaran/opt_5_c.png",
+    "option_d": "/static/penalaran/opt_5_d.png"
+  },
+  {
+    "soal_num": 6,
+    "code": "PEN-006",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 81,
+    "image_url": "/static/penalaran/soal_6.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_6_a.png",
+    "option_b": "/static/penalaran/opt_6_b.png",
+    "option_c": "/static/penalaran/opt_6_c.png",
+    "option_d": "/static/penalaran/opt_6_d.png"
+  },
+  {
+    "soal_num": 7,
+    "code": "PEN-007",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 18,
+    "image_url": "/static/penalaran/soal_7.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_7_a.png",
+    "option_b": "/static/penalaran/opt_7_b.png",
+    "option_c": "/static/penalaran/opt_7_c.png",
+    "option_d": "/static/penalaran/opt_7_d.png"
+  },
+  {
+    "soal_num": 8,
+    "code": "PEN-008",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 27,
+    "image_url": "/static/penalaran/soal_8.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_8_a.png",
+    "option_b": "/static/penalaran/opt_8_b.png",
+    "option_c": "/static/penalaran/opt_8_c.png",
+    "option_d": "/static/penalaran/opt_8_d.png"
+  },
+  {
+    "soal_num": 9,
+    "code": "PEN-009",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 88,
+    "image_url": "/static/penalaran/soal_9.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_9_a.png",
+    "option_b": "/static/penalaran/opt_9_b.png",
+    "option_c": "/static/penalaran/opt_9_c.png",
+    "option_d": "/static/penalaran/opt_9_d.png"
+  },
+  {
+    "soal_num": 10,
+    "code": "PEN-010",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 183,
+    "image_url": "/static/penalaran/soal_10.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_10_a.png",
+    "option_b": "/static/penalaran/opt_10_b.png",
+    "option_c": "/static/penalaran/opt_10_c.png",
+    "option_d": "/static/penalaran/opt_10_d.png"
+  },
+  {
+    "soal_num": 11,
+    "code": "PEN-011",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 9,
+    "image_url": "/static/penalaran/soal_11.png",
+    "correct_answer": "C",
+    "option_a": "/static/penalaran/opt_11_a.png",
+    "option_b": "/static/penalaran/opt_11_b.png",
+    "option_c": "/static/penalaran/opt_11_c.png",
+    "option_d": "/static/penalaran/opt_11_d.png"
+  },
+  {
+    "soal_num": 12,
+    "code": "PEN-012",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 171,
+    "image_url": "/static/penalaran/soal_12.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_12_a.png",
+    "option_b": "/static/penalaran/opt_12_b.png",
+    "option_c": "/static/penalaran/opt_12_c.png",
+    "option_d": "/static/penalaran/opt_12_d.png"
+  },
+  {
+    "soal_num": 13,
+    "code": "PEN-013",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 133,
+    "image_url": "/static/penalaran/soal_13.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_13_a.png",
+    "option_b": "/static/penalaran/opt_13_b.png",
+    "option_c": "/static/penalaran/opt_13_c.png",
+    "option_d": "/static/penalaran/opt_13_d.png"
+  },
+  {
+    "soal_num": 14,
+    "code": "PEN-014",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 213,
+    "image_url": "/static/penalaran/soal_14.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_14_a.png",
+    "option_b": "/static/penalaran/opt_14_b.png",
+    "option_c": "/static/penalaran/opt_14_c.png",
+    "option_d": "/static/penalaran/opt_14_d.png"
+  },
+  {
+    "soal_num": 15,
+    "code": "PEN-015",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 41,
+    "image_url": "/static/penalaran/soal_15.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_15_a.png",
+    "option_b": "/static/penalaran/opt_15_b.png",
+    "option_c": "/static/penalaran/opt_15_c.png",
+    "option_d": "/static/penalaran/opt_15_d.png"
+  },
+  {
+    "soal_num": 16,
+    "code": "PEN-016",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 62,
+    "image_url": "/static/penalaran/soal_16.png",
+    "correct_answer": "C",
+    "option_a": "/static/penalaran/opt_16_a.png",
+    "option_b": "/static/penalaran/opt_16_b.png",
+    "option_c": "/static/penalaran/opt_16_c.png",
+    "option_d": "/static/penalaran/opt_16_d.png"
+  },
+  {
+    "soal_num": 17,
+    "code": "PEN-017",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 55,
+    "image_url": "/static/penalaran/soal_17.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_17_a.png",
+    "option_b": "/static/penalaran/opt_17_b.png",
+    "option_c": "/static/penalaran/opt_17_c.png",
+    "option_d": "/static/penalaran/opt_17_d.png"
+  },
+  {
+    "soal_num": 18,
+    "code": "PEN-018",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 124,
+    "image_url": "/static/penalaran/soal_18.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_18_a.png",
+    "option_b": "/static/penalaran/opt_18_b.png",
+    "option_c": "/static/penalaran/opt_18_c.png",
+    "option_d": "/static/penalaran/opt_18_d.png"
+  },
+  {
+    "soal_num": 19,
+    "code": "PEN-019",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 236,
+    "image_url": "/static/penalaran/soal_19.png",
+    "correct_answer": "C",
+    "option_a": "/static/penalaran/opt_19_a.png",
+    "option_b": "/static/penalaran/opt_19_b.png",
+    "option_c": "/static/penalaran/opt_19_c.png",
+    "option_d": "/static/penalaran/opt_19_d.png"
+  },
+  {
+    "soal_num": 20,
+    "code": "PEN-020",
+    "red_cell": [
+      2,
+      1
+    ],
+    "red_pixels": 75,
+    "image_url": "/static/penalaran/soal_20.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_20_a.png",
+    "option_b": "/static/penalaran/opt_20_b.png",
+    "option_c": "/static/penalaran/opt_20_c.png",
+    "option_d": "/static/penalaran/opt_20_d.png"
+  },
+  {
+    "soal_num": 21,
+    "code": "PEN-021",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 121,
+    "image_url": "/static/penalaran/soal_21.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_21_a.png",
+    "option_b": "/static/penalaran/opt_21_b.png",
+    "option_c": "/static/penalaran/opt_21_c.png",
+    "option_d": "/static/penalaran/opt_21_d.png"
+  },
+  {
+    "soal_num": 22,
+    "code": "PEN-022",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 191,
+    "image_url": "/static/penalaran/soal_22.png",
+    "correct_answer": "C",
+    "option_a": "/static/penalaran/opt_22_a.png",
+    "option_b": "/static/penalaran/opt_22_b.png",
+    "option_c": "/static/penalaran/opt_22_c.png",
+    "option_d": "/static/penalaran/opt_22_d.png"
+  },
+  {
+    "soal_num": 23,
+    "code": "PEN-023",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 60,
+    "image_url": "/static/penalaran/soal_23.png",
+    "correct_answer": "C",
+    "option_a": "/static/penalaran/opt_23_a.png",
+    "option_b": "/static/penalaran/opt_23_b.png",
+    "option_c": "/static/penalaran/opt_23_c.png",
+    "option_d": "/static/penalaran/opt_23_d.png"
+  },
+  {
+    "soal_num": 24,
+    "code": "PEN-024",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 248,
+    "image_url": "/static/penalaran/soal_24.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_24_a.png",
+    "option_b": "/static/penalaran/opt_24_b.png",
+    "option_c": "/static/penalaran/opt_24_c.png",
+    "option_d": "/static/penalaran/opt_24_d.png"
+  },
+  {
+    "soal_num": 25,
+    "code": "PEN-025",
+    "red_cell": [
+      1,
+      3
+    ],
+    "red_pixels": 14,
+    "image_url": "/static/penalaran/soal_25.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_25_a.png",
+    "option_b": "/static/penalaran/opt_25_b.png",
+    "option_c": "/static/penalaran/opt_25_c.png",
+    "option_d": "/static/penalaran/opt_25_d.png"
+  },
+  {
+    "soal_num": 26,
+    "code": "PEN-026",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 44,
+    "image_url": "/static/penalaran/soal_26.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_26_a.png",
+    "option_b": "/static/penalaran/opt_26_b.png",
+    "option_c": "/static/penalaran/opt_26_c.png",
+    "option_d": "/static/penalaran/opt_26_d.png"
+  },
+  {
+    "soal_num": 27,
+    "code": "PEN-027",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 118,
+    "image_url": "/static/penalaran/soal_27.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_27_a.png",
+    "option_b": "/static/penalaran/opt_27_b.png",
+    "option_c": "/static/penalaran/opt_27_c.png",
+    "option_d": "/static/penalaran/opt_27_d.png"
+  },
+  {
+    "soal_num": 28,
+    "code": "PEN-028",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 217,
+    "image_url": "/static/penalaran/soal_28.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_28_a.png",
+    "option_b": "/static/penalaran/opt_28_b.png",
+    "option_c": "/static/penalaran/opt_28_c.png",
+    "option_d": "/static/penalaran/opt_28_d.png"
+  },
+  {
+    "soal_num": 29,
+    "code": "PEN-029",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 400,
+    "image_url": "/static/penalaran/soal_29.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_29_a.png",
+    "option_b": "/static/penalaran/opt_29_b.png",
+    "option_c": "/static/penalaran/opt_29_c.png",
+    "option_d": "/static/penalaran/opt_29_d.png"
+  },
+  {
+    "soal_num": 30,
+    "code": "PEN-030",
+    "red_cell": [
+      2,
+      1
+    ],
+    "red_pixels": 108,
+    "image_url": "/static/penalaran/soal_30.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_30_a.png",
+    "option_b": "/static/penalaran/opt_30_b.png",
+    "option_c": "/static/penalaran/opt_30_c.png",
+    "option_d": "/static/penalaran/opt_30_d.png"
+  },
+  {
+    "soal_num": 31,
+    "code": "PEN-031",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 179,
+    "image_url": "/static/penalaran/soal_31.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_31_a.png",
+    "option_b": "/static/penalaran/opt_31_b.png",
+    "option_c": "/static/penalaran/opt_31_c.png",
+    "option_d": "/static/penalaran/opt_31_d.png"
+  },
+  {
+    "soal_num": 32,
+    "code": "PEN-032",
+    "red_cell": [
+      1,
+      2
+    ],
+    "red_pixels": 88,
+    "image_url": "/static/penalaran/soal_32.png",
+    "correct_answer": "B",
+    "option_a": "/static/penalaran/opt_32_a.png",
+    "option_b": "/static/penalaran/opt_32_b.png",
+    "option_c": "/static/penalaran/opt_32_c.png",
+    "option_d": "/static/penalaran/opt_32_d.png"
+  },
+  {
+    "soal_num": 33,
+    "code": "PEN-033",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 12,
+    "image_url": "/static/penalaran/soal_33.png",
+    "correct_answer": "D",
+    "option_a": "/static/penalaran/opt_33_a.png",
+    "option_b": "/static/penalaran/opt_33_b.png",
+    "option_c": "/static/penalaran/opt_33_c.png",
+    "option_d": "/static/penalaran/opt_33_d.png"
+  },
+  {
+    "soal_num": 34,
+    "code": "PEN-034",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 62,
+    "image_url": "/static/penalaran/soal_34.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_34_a.png",
+    "option_b": "/static/penalaran/opt_34_b.png",
+    "option_c": "/static/penalaran/opt_34_c.png",
+    "option_d": "/static/penalaran/opt_34_d.png"
+  },
+  {
+    "soal_num": 35,
+    "code": "PEN-035",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 291,
+    "image_url": "/static/penalaran/soal_35.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_35_a.png",
+    "option_b": "/static/penalaran/opt_35_b.png",
+    "option_c": "/static/penalaran/opt_35_c.png",
+    "option_d": "/static/penalaran/opt_35_d.png"
+  },
+  {
+    "soal_num": 36,
+    "code": "PEN-036",
+    "red_cell": [
+      2,
+      2
+    ],
+    "red_pixels": 4,
+    "image_url": "/static/penalaran/soal_36.png",
+    "correct_answer": "A",
+    "option_a": "/static/penalaran/opt_36_a.png",
+    "option_b": "/static/penalaran/opt_36_b.png",
+    "option_c": "/static/penalaran/opt_36_c.png",
+    "option_d": "/static/penalaran/opt_36_d.png"
+  }
+]

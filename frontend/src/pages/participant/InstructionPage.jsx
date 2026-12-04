@@ -25,7 +25,7 @@ function InstructionPage() {
       return;
     }
 
-    const testId = parsedParticipant?.testId || sessionStorage.getItem('selectedTestId');
+    const testId = sessionStorage.getItem('selectedTestId') || parsedParticipant?.testId || parsedParticipant?.test_id;
 
     const fetchTest = async () => {
       try {

@@ -295,9 +295,8 @@ function ParticipantLogin() {
                   value={registerData.testId}
                   onChange={handleRegisterChange}
                 >
-                  <option value="TEST-PEN">Tes Penalaran (Logika, Verbal, Numerik - 30 Soal)</option>
-                  <option value="TEST-PSI">Tes Psikotes (Big Five Personality - 50 Soal)</option>
-                  <option value="TEST-BW">Tes Buta Warna (Ishihara Plate - 14 Soal)</option>
+                  <option value="TEST-PEN">Tes Penalaran (Pola Gambar - 36 Soal)</option>
+                  <option value="TEST-BW">Tes Buta Warna (Ishihara Plate - 20 Soal)</option>
                 </select>
               </div>
 

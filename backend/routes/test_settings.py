@@ -56,7 +56,7 @@ def get_test_questions(test_id):
     questions = Question.query.filter(
         Question.test_id == test_id,
         Question.status.in_(['Aktif', 'active'])
-    ).all()
+    ).order_by(Question.id.asc()).all()
 
     # Acak urutan soal jika t.random_question aktif
     if t.random_question and questions:

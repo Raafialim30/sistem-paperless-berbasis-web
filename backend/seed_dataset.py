@@ -719,38 +719,36 @@ def run_seeder():
 
         now = datetime.utcnow()
 
-        # 2. Insert 3 Master Tes ke tabel tests
-        print("[3/5] Memperbarui 3 Master Tes di tabel tests...")
+        # 2. Hapus seluruh tes lain selain TEST-PEN dan TEST-BW (termasuk TEST-PSI)
+        print("[3/5] Membersihkan tes lama selain Tes Penalaran & Tes Buta Warna...")
+        cursor.execute("""
+            DELETE pa FROM participant_answers pa
+            JOIN questions q ON pa.question_id = q.id
+            WHERE q.test_id NOT IN ('TEST-PEN', 'TEST-BW') OR q.test_id = 'TEST-PEN'
+        """)
+        cursor.execute("DELETE FROM test_results WHERE test_id NOT IN ('TEST-PEN', 'TEST-BW')")
+        cursor.execute("DELETE FROM questions WHERE test_id NOT IN ('TEST-PEN', 'TEST-BW')")
+        cursor.execute("DELETE FROM tests WHERE id NOT IN ('TEST-PEN', 'TEST-BW')")
+
+        # Insert / Update 2 Master Tes: TEST-PEN (36 soal gambar asli) dan TEST-BW (20 soal Ishihara)
         master_tests = [
-            {
-                "id": "TEST-PSI",
-                "name": "Tes Psikotes",
-                "category_name": "Psikotes",
-                "question_count": 50,
-                "duration": 30,
-                "status": "active",
-                "random_question": 1,
-                "random_option": 0,
-                "passing_score": 0,
-                "description": "Tes Psikotes kepribadian Big Five (50 pernyataan skala Likert)."
-            },
             {
                 "id": "TEST-PEN",
                 "name": "Tes Penalaran",
                 "category_name": "Penalaran",
-                "question_count": 30,
+                "question_count": 36,
                 "duration": 45,
                 "status": "active",
-                "random_question": 1,
-                "random_option": 1,
-                "passing_score": 70,
-                "description": "Tes Penalaran Logika, Verbal, dan Numerik (30 soal pilihan ganda)."
+                "random_question": 0,
+                "random_option": 0,
+                "passing_score": 80,
+                "description": "Tes Penalaran Pola Gambar Asli (36 soal; nilai kelulusan 80 poin)."
             },
             {
                 "id": "TEST-BW",
                 "name": "Tes Buta Warna",
                 "category_name": "Kesehatan",
-                "question_count": 14,
+                "question_count": 20,
                 "duration": 15,
                 "status": "active",
                 "random_question": 1,
@@ -780,26 +778,21 @@ def run_seeder():
                 t["status"], t["random_question"], t["random_option"], t["passing_score"],
                 t["description"], now, now
             ))
-        print("  -> 3 Master Tes berhasil disimpan.")
+        print("  -> 2 Master Tes (TEST-PEN & TEST-BW) berhasil disimpan.")
 
-        # Hapus soal lama untuk ketiga test tersebut agar tidak terjadi duplikasi
-        cursor.execute("DELETE FROM questions WHERE test_id IN ('TEST-PSI', 'TEST-PEN', 'TEST-BW')")
+        # Hapus soal lama TEST-PEN dan TEST-BW agar tidak terjadi duplikasi
+        cursor.execute("DELETE FROM questions WHERE test_id IN ('TEST-PEN', 'TEST-BW')")
 
-        # 3. Insert Soal TEST-PSI (50 Soal Big Five)
-        print("[4/5] Memasukkan 50 Soal Psikotes Big Five (TEST-PSI)...")
-        for i, statement in enumerate(BIG_FIVE_STATEMENTS):
-            code = f"PSI-{(i + 1):03d}"
-            if i < 10:
-                psi_category = "Extraversion"
-            elif i < 20:
-                psi_category = "Agreeableness"
-            elif i < 30:
-                psi_category = "Conscientiousness"
-            elif i < 40:
-                psi_category = "Emotional Stability"
-            else:
-                psi_category = "Openness to Experience"
+        # 3. Insert Soal TEST-PEN (36 Soal Gambar Asli dari penalaran_manifest.json)
+        print("[4/5] Memasukkan 36 Soal Penalaran Gambar Asli (TEST-PEN)...")
+        import json
+        manifest_path = os.path.join(BASE_DIR, 'penalaran_manifest.json')
+        with open(manifest_path, 'r', encoding='utf-8') as mf:
+            penalaran_items = json.load(mf)
 
+        for item in penalaran_items:
+            num = item["soal_num"]
+            poin_note = "5 poin" if num >= 33 else "2.5 poin"
             cursor.execute("""
                 INSERT INTO questions (
                     question_code, test_id, category, level, question, image_url,
@@ -807,53 +800,24 @@ def run_seeder():
                     correct_answer, explanation, status, created_at, updated_at
                 ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """, (
-                code,
-                "TEST-PSI",
-                psi_category,
-                "Sedang",
-                statement,
-                None,
-                "Sangat Tidak Setuju",
-                "Tidak Setuju",
-                "Netral / Ragu-ragu",
-                "Setuju",
-                "Sangat Setuju",
-                "E",
-                f"Skala penilaian kepribadian Big Five - Dimensi {psi_category}.",
-                "Aktif",
-                now,
-                now
-            ))
-        print("  -> 50 Soal Psikotes berhasil dimasukkan.")
-
-        # 4. Insert Soal TEST-PEN (30 Soal Penalaran)
-        print("[5/5] Memasukkan 30 Soal Penalaran (TEST-PEN)...")
-        for q in REASONING_QUESTIONS:
-            cursor.execute("""
-                INSERT INTO questions (
-                    question_code, test_id, category, level, question, image_url,
-                    option_a, option_b, option_c, option_d, option_e,
-                    correct_answer, explanation, status, created_at, updated_at
-                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-            """, (
-                q["code"],
+                item["code"],
                 "TEST-PEN",
-                q["category"],
-                q["level"],
-                q["question"],
-                None,
-                q["option_a"],
-                q["option_b"],
-                q["option_c"],
-                q["option_d"],
-                q["option_e"],
-                q["correct_answer"],
-                q["explanation"],
+                "Penalaran Pola",
+                "Sulit" if num >= 33 else "Sedang",
+                f"Soal No. {num} ({poin_note}): Perhatikan pola gambar pada kotak di atas. Manakah gambar yang paling tepat untuk melengkapi bagian yang kosong?",
+                f"{API_BASE_URL}{item['image_url']}",
+                item["option_a"],
+                item["option_b"],
+                item["option_c"],
+                item["option_d"],
+                "",
+                item["correct_answer"],
+                f"Kunci jawaban soal nomor {num} adalah pilihan {item['correct_answer']}.",
                 "Aktif",
                 now,
                 now
             ))
-        print("  -> 30 Soal Penalaran berhasil dimasukkan.")
+        print("  -> 36 Soal Penalaran gambar asli berhasil dimasukkan.")
 
         # 5. Generate Gambar & Insert Soal TEST-BW (20 Soal Buta Warna)
         print("[*] Menghasilkan 20 Pelat Gambar Ishihara dan Memasukkan ke Database...")
